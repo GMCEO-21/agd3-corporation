@@ -3,16 +3,75 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Remove this line when the site goes live so Google can index it -->
-    <meta name="robots" content="noindex, nofollow" />
-    <title>AGD3 Corporation — The Beacon in Real Estate Development</title>
-    <meta name="description" content="AGD3 Corporation, the Beacon in Real Estate Development: planned communities in Malaybalay City and Cagayan de Oro since 2014." />
-    <link rel="icon" type="image/png" href="/media/logo.png" />
+    <!--ROBOTS-->
+    <title>AGD3 Corporation | House and Lot in Malaybalay City &amp; Cagayan de Oro</title>
+    <meta name="description" content="AGD3 Corporation builds planned, affordable communities in Malaybalay City and Cagayan de Oro since 2014: San Antonio Homes and Dumalahay Subdivision. Inquire today." />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <meta name="theme-color" content="#0A1433" />
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Link previews (Facebook, Messenger, Viber, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AGD3 Corporation" />
+    <meta property="og:locale" content="en_PH" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:title" content="AGD3 Corporation | The Beacon in Real Estate Development" />
+    <meta property="og:description" content="Planned, affordable house and lot communities in Malaybalay City and Cagayan de Oro, built by a family-founded developer since 2014." />
+    <meta property="og:image" content="%SITE_URL%/media/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AGD3 Corporation: Guiding families home." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Business details for Google -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "RealEstateAgent",
+        "name": "AGD3 Corporation",
+        "slogan": "The Beacon in Real Estate Development",
+        "url": "%SITE_URL%/",
+        "logo": "%SITE_URL%/icon-512.png",
+        "image": "%SITE_URL%/media/og-image.jpg",
+        "telephone": "+63 926 799 1547",
+        "email": "agd3corporation@gmail.com",
+        "foundingDate": "2014",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Purok-2, Brgy. Casisang",
+          "addressLocality": "Malaybalay City",
+          "addressRegion": "Bukidnon",
+          "addressCountry": "PH"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Malaybalay City" },
+          { "@type": "City", "name": "Cagayan de Oro City" }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <!--
+      Hidden copy of the inquiry form so Netlify Forms can detect it at deploy time.
+      Field names must match src/sections/Contact.tsx.
+    -->
+    <form name="inquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="tel" name="mobile" />
+      <select name="interest"><option>-</option></select>
+      <textarea name="message"></textarea>
+      <input type="checkbox" name="consent" />
+      <input type="text" name="bot-field" />
+    </form>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

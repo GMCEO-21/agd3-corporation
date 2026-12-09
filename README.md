@@ -50,8 +50,8 @@ Most changes only need a data file:
 
 ## Before going live
 
-- Remove `<meta name="robots" content="noindex, nofollow">` from `index.html`.
-- Connect the contact form in `src/lib/inquiry.ts`.
+- In Netlify **Environment variables**, set `VITE_SITE_URL=https://agd3corporation.com` and `VITE_NOINDEX=false`, then redeploy.
+- Contact form uses Netlify Forms (form name `inquiry`). Enable form detection and set up email notifications in Netlify → Forms.
 - The full tour videos (`public/media/tour.mp4`, `dum-tour.mp4`) are large; consider hosting them on a video/CDN service and updating `src/data/tours.ts`.
 
 ## Deploying

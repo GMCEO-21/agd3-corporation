@@ -8,19 +8,31 @@ const INTERESTS = [
   'Land development / partnership',
 ];
 
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    await submitInquiry({
-      name: String(f.get('name') ?? ''),
-      mobile: String(f.get('mobile') ?? ''),
-      interest: String(f.get('interest') ?? ''),
-      message: String(f.get('message') ?? ''),
-    });
-    setSent(true);
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const get = (k: string) => String(f.get(k) ?? '');
+    setStatus('sending');
+    try {
+      await submitInquiry({
+        name: get('name'),
+        mobile: get('mobile'),
+        interest: get('interest'),
+        message: get('message'),
+        consent: f.get('consent') ? 'Yes' : 'No',
+        'bot-field': get('bot-field'),
+      });
+      form.reset();
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -84,20 +96,43 @@ export default function Contact() {
               </div>
             </div>
           </div>
-          <form onSubmit={onSubmit} className="relative flex-[1_1_440px] min-w-0 bg-white text-navy rounded-[24px] p-7 flex flex-col gap-4">
-            {sent && (
+          <form
+            name="inquiry"
+            onSubmit={onSubmit}
+            className="relative flex-[1_1_440px] min-w-0 bg-white text-navy rounded-[24px] p-7 flex flex-col gap-4"
+          >
+            {status === 'sent' && (
               <div className="fade bg-[#E7F4EC] text-[#1E6B3A] py-3.5 px-4 rounded-[14px] font-semibold [animation-duration:.5s]" role="status">
                 Salamat! Our team will contact you soon.
               </div>
             )}
+            {status === 'error' && (
+              <div className="fade bg-[#FDECEE] text-brand-red py-3.5 px-4 rounded-[14px] font-semibold [animation-duration:.5s]" role="alert">
+                Sorry, your message didn't go through. Please call us at{' '}
+                <a className="underline" href={SITE.phoneHref}>
+                  {SITE.phone}
+                </a>{' '}
+                or email{' '}
+                <a className="underline" href={`mailto:${SITE.email}`}>
+                  {SITE.email}
+                </a>
+                .
+              </div>
+            )}
+            {/* Honeypot for spam bots: hidden from people */}
+            <p className="hidden" aria-hidden="true">
+              <label>
+                Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" />
+              </label>
+            </p>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4">
               <label className="fl2">
                 Full name
-                <input name="name" type="text" placeholder="Juan Dela Cruz" />
+                <input name="name" type="text" placeholder="Juan Dela Cruz" autoComplete="name" required />
               </label>
               <label className="fl2">
                 Mobile number
-                <input name="mobile" type="tel" placeholder="09XX XXX XXXX" />
+                <input name="mobile" type="tel" placeholder="09XX XXX XXXX" autoComplete="tel" inputMode="tel" required />
               </label>
             </div>
             <label className="fl2">
@@ -112,8 +147,19 @@ export default function Contact() {
               Message
               <textarea name="message" rows={3} placeholder="Tell us which community or house model you are interested in" />
             </label>
-            <button className="cta flex items-center justify-center gap-2.5 bg-brand-red text-white [border:0] rounded-full py-4 px-7 font-inherit text-[16px] font-bold cursor-pointer" type="submit">
-              Send inquiry
+            <label className="flex items-start gap-2.5 text-[13px] leading-[1.55] text-[#4A5368] cursor-pointer">
+              <input className="mt-[3px] w-4 h-4 flex-[0_0_auto] accent-brand-red" type="checkbox" name="consent" required />
+              <span>
+                I agree that AGD3 Corporation may use the details above to respond to my inquiry, in line with the Data
+                Privacy Act of 2012.
+              </span>
+            </label>
+            <button
+              className="cta flex items-center justify-center gap-2.5 bg-brand-red text-white [border:0] rounded-full py-4 px-7 font-inherit text-[16px] font-bold cursor-pointer disabled:opacity-[.7] disabled:cursor-wait"
+              type="submit"
+              disabled={status === 'sending'}
+            >
+              {status === 'sending' ? 'Sending…' : 'Send inquiry'}
               <svg className="ar" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
