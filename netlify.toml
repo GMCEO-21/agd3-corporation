@@ -2,6 +2,14 @@
   command = "npm run build"
   publish = "dist"
 
+# Send visitors of the old Netlify address to the real domain (keeps the page path).
+# Deploy previews / branch deploys use other hostnames, so they still work.
+[[redirects]]
+  from = "https://agd3-corporation.netlify.app/*"
+  to = "https://agd3corporation.com/:splat"
+  status = 301
+  force = true
+
 # Photos and videos rarely change: let browsers cache them for a week
 [[headers]]
   for = "/media/*"
