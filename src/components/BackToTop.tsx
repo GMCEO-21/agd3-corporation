@@ -3,7 +3,7 @@ const RING = 157.1; // circumference of r=25
 export default function BackToTop({ past, progress }: { past: boolean; progress: number }) {
   return (
     <a
-      className="totop fixed right-6 bottom-6 z-[60] w-14.5 h-14.5"
+      className="totop fixed right-6 z-[60] w-14.5 h-14.5"
       style={{ opacity: past ? 1 : 0, pointerEvents: past ? 'auto' : 'none', transform: past ? 'translateY(0)' : 'translateY(18px)' }}
       href="#top"
       aria-label="Back to top"
