@@ -1,0 +1,21 @@
+import { useEffect } from 'react';
+
+const SITE_URL = (import.meta.env.VITE_SITE_URL || '').replace(/\/+$/, '');
+
+/** Sets the browser tab title, meta description and canonical link for the current page. */
+export function usePageMeta(title: string, description: string, path: string) {
+  useEffect(() => {
+    document.title = title;
+    const set = (selector: string, attr: string, value: string) => {
+      const el = document.head.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+    set('meta[name="description"]', 'content', description);
+    set('meta[property="og:title"]', 'content', title);
+    set('meta[property="og:description"]', 'content', description);
+    if (SITE_URL) {
+      set('link[rel="canonical"]', 'href', `${SITE_URL}${path === '/' ? '/' : path}`);
+      set('meta[property="og:url"]', 'content', `${SITE_URL}${path === '/' ? '/' : path}`);
+    }
+  }, [title, description, path]);
+}

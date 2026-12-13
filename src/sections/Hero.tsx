@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { NAV } from '../data/site';
+import HeroNav from '../components/HeroNav';
 import { CITIES } from '../data/cities';
+import { Link } from '../lib/router';
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -44,36 +45,16 @@ export default function Hero() {
         </g>
         <circle className="glow" cx="150" cy="64" r="22" fill="#FFE4A3" opacity=".8" />
       </svg>
-      <header className="relative z-[2] py-5.5 px-6">
-        <div className="max-w-[1240px] my-0 mx-auto flex flex-wrap items-center justify-between gap-4">
-          <a className="fade bg-white rounded-[16px] py-2 px-4 shadow-[0_10px_30px_rgba(0,0,0,.25)]" href="#top">
-            <img className="h-10.5 block" src="/media/logo.png" alt="AGD3 Corporation" />
-          </a>
-          <nav className="fade flex flex-wrap gap-y-2 gap-x-7.5 text-[15px] font-semibold items-center [animation-delay:.1s] py-2 pr-2 pl-6.5 rounded-full bg-[rgba(255,255,255,.08)] [border:1px_solid_rgba(255,255,255,.14)] [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)]" aria-label="Main">
-            {NAV.map(({ id, label }) => (
-              <a key={id} className="nl" href={`#${id}`}>
-                {label}
-              </a>
-            ))}
-            {" "}
-            <a className="cta flex items-center gap-2 bg-gold text-navy py-3 px-5.5 rounded-full font-bold" href="#contact">
-              Contact us
-              <svg className="ar" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A1433" strokeWidth="2.6">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-          </nav>
-        </div>
-      </header>
+      <HeroNav />
       <div className="relative z-[1] grow max-w-[1240px] w-full box-border my-0 mx-auto pt-12 pb-35 px-6 flex flex-wrap items-center justify-between gap-12">
         <div className="flex-[1_1_560px] min-w-0 flex flex-col gap-6">
-          <p className="fade m-0 flex items-center gap-3 text-[13px] font-bold tracking-[.16em] uppercase text-gold [animation-delay:.15s]">
+          <p className="fade m-0 flex items-center gap-3 text-[13px] font-bold text-gold [animation-delay:.15s]">
             <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">
               <path d="M1 13 11 2l10 11" fill="none" stroke="#F4B63F" strokeWidth="2.4" />
             </svg>
             The Beacon in Real Estate Development
           </p>
-          <h1 className="m-0 text-[clamp(52px,7vw,92px)] leading-[1] font-extrabold tracking-[-.025em]">
+          <h1 className="m-0 text-[clamp(42px,5.4vw,70px)] leading-[1] font-extrabold tracking-[-.025em]">
             <span className="relative inline-block [vertical-align:top] mr-[.22em]">
               <span className="inline-block overflow-hidden pb-[.08em]">
                 <span className="wr [animation-delay:.25s] text-white">
@@ -110,12 +91,12 @@ export default function Hero() {
               </svg>
             </a>
             {" "}
-            <a className="ghost flex items-center gap-2.5 [border:2px_solid_rgba(255,255,255,.45)] font-bold text-[16px] py-[15px] px-6.5 rounded-full" href="#contact">
+            <Link className="ghost flex items-center gap-2.5 [border:2px_solid_rgba(255,255,255,.45)] font-bold text-[16px] py-[15px] px-6.5 rounded-full" to="/contact">
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2">
                 <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
               </svg>
               Talk to our team
-            </a>
+            </Link>
           </div>
           <div className="fade flex flex-wrap items-center gap-2.5 [animation-delay:1s] text-[14px] text-[#C8D0E3]">
             <span>
@@ -139,7 +120,7 @@ export default function Hero() {
         </div>
         <div className="fade flex-[0_1_400px] min-w-0 [animation-delay:1.1s] bg-[rgba(10,20,51,.6)] [border:1px_solid_rgba(255,255,255,.18)] [-webkit-backdrop-filter:blur(14px)] [backdrop-filter:blur(14px)] rounded-[24px] p-5 box-border flex flex-col gap-3.5 shadow-[0_30px_60px_rgba(0,0,0,.3)]">
           <div className="flex justify-between items-center">
-            <span className="text-[12px] font-bold tracking-[.14em] uppercase text-gold">
+            <span className="text-[13px] font-bold text-gold">
               Where we build
             </span>
             <span className="text-[12px] text-[#C8D0E3]">

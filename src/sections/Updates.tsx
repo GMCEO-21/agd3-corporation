@@ -1,13 +1,15 @@
 import { useCallback, useState } from 'react';
 import { UPDATES, type Update } from '../data/updates';
 import VideoModal from '../components/VideoModal';
+import { ArrowRight, Eyebrow } from '../components/icons';
+import { Link } from '../lib/router';
 
 // To post news, edit src/data/updates.ts
 
 function Meta({ u }: { u: Update }) {
   return (
     <div className="flex items-center gap-2.5 flex-wrap">
-      <span className="text-[11px] font-extrabold tracking-[.1em] uppercase py-[5px] px-2.5 rounded-full bg-[#FDECEE] text-brand-red">{u.tag}</span>
+      <span className="text-[12px] font-extrabold py-[5px] px-2.5 rounded-full bg-[#FDECEE] text-brand-red">{u.tag}</span>
       {u.date && <span className="text-[13px] font-semibold text-[#6B7385]">{u.date}</span>}
     </div>
   );
@@ -50,7 +52,7 @@ function WideUpdate({ u, flip = false }: { u: Update; flip?: boolean }) {
       )}
       <div className="py-8 px-[clamp(24px,3vw,40px)] flex flex-col justify-center gap-3">
         <Meta u={u} />
-        <h3 className="disp m-0 text-[clamp(24px,2.4vw,30px)] leading-[1.15] text-navy-2">{u.title}</h3>
+        <h3 className="disp m-0 text-[clamp(21px,2vw,26px)] leading-[1.2] text-navy-2">{u.title}</h3>
         <p className="m-0 text-[16px] leading-[1.7] text-[#4A5368]">{u.text}</p>
         {u.video && (
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -87,31 +89,41 @@ function WideUpdate({ u, flip = false }: { u: Update; flip?: boolean }) {
   );
 }
 
-export default function Updates() {
+/**
+ * Updates / news.
+ * - "home": only the newest update, with a "See all news" link.
+ * - "page" (/news): every update, without the section heading (the page header has it).
+ */
+export default function Updates({ variant = 'page' }: { variant?: 'home' | 'page' }) {
+  const items = variant === 'home' ? UPDATES.slice(0, 1) : UPDATES;
   // Updates with a video get a wide card. The rest go in a grid; a single
   // leftover update also gets a wide card so it isn't stretched across the row.
-  const withVideo = UPDATES.filter((u) => u.video);
-  const rest = UPDATES.filter((u) => !u.video);
+  const withVideo = items.filter((u) => u.video);
+  const rest = items.filter((u) => !u.video);
   const wide = rest.length === 1 ? [...withVideo, ...rest] : withVideo;
   const grid = rest.length === 1 ? [] : rest;
 
   return (
     <section className="bg-mist" id="updates">
-      <div className="max-w-[1240px] my-0 mx-auto py-[clamp(80px,9vw,120px)] px-6 flex flex-col gap-12">
-        <div className="rv flex flex-wrap justify-between items-end gap-6">
-          <div className="flex flex-col gap-4">
-            <p className="eb text-brand-red">
-              <svg width="20" height="13" viewBox="0 0 22 14" aria-hidden="true">
-                <path d="M1 13 11 2l10 11" fill="none" stroke="#C8202F" strokeWidth="2.6" />
-              </svg>
-              Updates
-            </p>
-            <h2 className="h2 text-navy-2">News from AGD3</h2>
+      <div className="max-w-[1240px] my-0 mx-auto py-[clamp(56px,6vw,80px)] px-6 flex flex-col gap-12">
+        {variant === 'page' && <h2 className="sr">All news</h2>}
+        {variant === 'home' && (
+          <div className="rv flex flex-wrap justify-between items-end gap-6">
+            <div className="flex flex-col gap-4">
+              <Eyebrow>Updates</Eyebrow>
+              <h2 className="h2 text-navy-2">News from AGD3</h2>
+            </div>
+            <div className="flex flex-col items-start gap-3.5 max-w-[440px]">
+              <p className="m-0 text-[16px] leading-[1.7] text-[#4A5368]">
+                Milestones, turnovers and community work from our team, updated from time to time.
+              </p>
+              <Link className="inline-flex items-center gap-2 text-[15px] font-bold text-brand-red" to="/news">
+                See all news
+                <ArrowRight color="#C8202F" />
+              </Link>
+            </div>
           </div>
-          <p className="m-0 max-w-[440px] text-[17px] leading-[1.7] text-[#4A5368]">
-            Milestones, turnovers and community work from our team, updated from time to time.
-          </p>
-        </div>
+        )}
         <div className="flex flex-col gap-5">
           {wide.map((u, i) => (
             <WideUpdate key={u.title} u={u} flip={i % 2 === 1} />

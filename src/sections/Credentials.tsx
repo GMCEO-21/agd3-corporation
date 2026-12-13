@@ -1,7 +1,7 @@
 export default function Credentials() {
   return (
     <section className="bg-mist" id="credentials" aria-label="Licenses and registrations">
-      <div className="max-w-[1240px] my-0 mx-auto py-[clamp(80px,9vw,120px)] px-6 flex flex-col gap-12">
+      <div className="max-w-[1240px] my-0 mx-auto py-[clamp(56px,6vw,80px)] px-6 flex flex-col gap-12">
         <div className="rv flex flex-wrap justify-between items-end gap-6">
           <div className="flex flex-col gap-4">
             <p className="eb text-brand-red">
@@ -17,7 +17,7 @@ export default function Credentials() {
               </span>
             </h2>
           </div>
-          <p className="m-0 max-w-[440px] text-[17px] leading-[1.7] text-[#4A5368]">
+          <p className="m-0 max-w-[440px] text-[16px] leading-[1.7] text-[#4A5368]">
             AGD3 holds the permits, licenses and certifications required by national and local authorities, and works closely with regulators from planning to completion.
           </p>
         </div>
@@ -31,7 +31,7 @@ export default function Credentials() {
                 SEC
               </span>
               <div className="flex flex-col gap-0.5 min-w-0">
-                <span className="text-[12px] font-bold tracking-[.08em] uppercase opacity-[.7]">
+                <span className="text-[13px] font-bold opacity-[.7]">
                   Securities and Exchange Commission
                 </span>
                 <span className="text-[15px] font-bold">
@@ -70,7 +70,7 @@ export default function Credentials() {
                 HLURB
               </span>
               <div className="flex flex-col gap-0.5 min-w-0">
-                <span className="text-[12px] font-bold tracking-[.08em] uppercase opacity-[.7]">
+                <span className="text-[13px] font-bold opacity-[.7]">
                   Housing & Land Use Regulatory Board
                 </span>
                 <span className="text-[15px] font-bold">
@@ -109,7 +109,7 @@ export default function Credentials() {
                 HLURB
               </span>
               <div className="flex flex-col gap-0.5 min-w-0">
-                <span className="text-[12px] font-bold tracking-[.08em] uppercase opacity-[.7]">
+                <span className="text-[13px] font-bold opacity-[.7]">
                   Housing & Land Use Regulatory Board
                 </span>
                 <span className="text-[15px] font-bold">
@@ -148,7 +148,7 @@ export default function Credentials() {
                 PRC
               </span>
               <div className="flex flex-col gap-0.5 min-w-0">
-                <span className="text-[12px] font-bold tracking-[.08em] uppercase opacity-[.7]">
+                <span className="text-[13px] font-bold opacity-[.7]">
                   Real Estate Service Act · R.A. 9646
                 </span>
                 <span className="text-[15px] font-bold">
@@ -187,7 +187,7 @@ export default function Credentials() {
                 LGU
               </span>
               <div className="flex flex-col gap-0.5 min-w-0">
-                <span className="text-[12px] font-bold tracking-[.08em] uppercase opacity-[.7]">
+                <span className="text-[13px] font-bold opacity-[.7]">
                   Local Government Unit
                 </span>
                 <span className="text-[15px] font-bold">
@@ -226,7 +226,7 @@ export default function Credentials() {
                 AGD3
               </span>
               <div className="flex flex-col gap-0.5 min-w-0">
-                <span className="text-[12px] font-bold tracking-[.08em] uppercase opacity-[.7]">
+                <span className="text-[13px] font-bold opacity-[.7]">
                   Company information
                 </span>
                 <span className="text-[15px] font-bold">

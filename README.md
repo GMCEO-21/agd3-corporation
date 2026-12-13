@@ -25,6 +25,23 @@ src/lib/inquiry.ts   contact form submit (connect a form service here)
 src/styles/index.css Tailwind setup, brand colors/fonts, animations
 ```
 
+## Pages
+
+| Address | File | Contents |
+|---|---|---|
+| `/` | `src/pages/HomePage.tsx` | Hero, stats, community cards, service shortcuts, Why AGD3 (with chairman quote), latest update, inquiry banner with hiring line |
+| `/communities` | `src/pages/CommunitiesPage.tsx` | Community cards, video tours, turnovers |
+| `/services` | `src/pages/ServicesPage.tsx` | All services; `/services#land` (or `#documents`, `#construction`, …) opens that service |
+| `/about` | `src/pages/AboutPage.tsx` | Chairman's message, about, leadership, credentials, awards, life at AGD3 |
+| `/news` | `src/pages/NewsPage.tsx` | All updates |
+| `/careers` | `src/pages/CareersPage.tsx` | Open positions |
+| `/contact` | `src/pages/ContactPage.tsx` | Inquiry form (Netlify Forms) and FAQs side by side |
+
+Routing is a small built-in router (`src/lib/router.tsx`): use `<Link to="/about">` or `<Link to="/services#land">` for links between pages. Every menu item is its own page.
+To add a page: create it in `src/pages/`, add a `case` in `src/App.tsx`, its title and description in `PAGES` (`src/data/site.ts`), and its address in `PAGES` in `vite.config.ts` (sitemap).
+`netlify.toml` serves `index.html` for every page address, so refreshing `/about` works.
+Styles added in the seven-page update (page transition, focus ring, phone menu, layout fixes) are in `src/styles/pages.css`, loaded after `index.css`.
+
 ## Updating content
 
 Most changes only need a data file:
@@ -39,7 +56,8 @@ Most changes only need a data file:
 | Homeowner photo strip | `src/data/homeowners.ts` |
 | Services accordion | `src/data/services.ts` |
 | Stats bar numbers | `src/data/stats.ts` |
-| Phone, email, menu items | `src/data/site.ts` |
+| Phone, email, menu items, page titles | `src/data/site.ts` |
+| Awards | `src/data/awards.ts` |
 
 ## Styling notes
 

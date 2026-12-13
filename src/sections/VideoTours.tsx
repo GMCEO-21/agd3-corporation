@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { TOURS } from '../data/tours';
+import { Link } from '../lib/router';
 
 interface Props {
   index: number;
@@ -24,7 +25,7 @@ export default function VideoTours({ index, onSelect, onWatch }: Props) {
           <polygon points="380,450 1600,330 1600,570" fill="#FFE4A3" opacity=".07" />
         </g>
       </svg>
-      <div className="relative max-w-[1240px] my-0 mx-auto py-[clamp(80px,9vw,120px)] px-6">
+      <div className="relative max-w-[1240px] my-0 mx-auto py-[clamp(56px,6vw,80px)] px-6">
         <div className="tgrid2">
           <div className="relative flex justify-center">
             <div className="rv phone">
@@ -88,7 +89,7 @@ export default function VideoTours({ index, onSelect, onWatch }: Props) {
               })}
             </div>
             <h2 className="h2 text-white">{tour.title}</h2>
-            <p className="m-0 text-[18px] leading-[1.7] text-[#C8D0E3] max-w-[520px]">{tour.text}</p>
+            <p className="m-0 text-[16.5px] leading-[1.7] text-[#C8D0E3] max-w-[520px]">{tour.text}</p>
             <div className="flex flex-col gap-3.5 text-[16px] font-semibold">
               {tour.bullets.map((b) => (
                 <span key={b} className="flex items-center gap-3">
@@ -108,12 +109,12 @@ export default function VideoTours({ index, onSelect, onWatch }: Props) {
                 <span className="font-semibold opacity-[.7]">{tour.duration}</span>
               </button>
               {" "}
-              <a className="cta flex items-center gap-2 font-bold text-[16px] py-[17px] px-6.5 rounded-full [border:1.5px_solid_rgba(255,255,255,.3)] text-white" href="#contact">
+              <Link className="cta flex items-center gap-2 font-bold text-[16px] py-[17px] px-6.5 rounded-full [border:1.5px_solid_rgba(255,255,255,.3)] text-white" to="/contact">
                 <span>{tour.inquireLabel}</span>
                 <svg className="ar" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6">
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
-              </a>
+              </Link>
             </div>
             {tour.externalUrl && (
               <a className="fbl inline-flex items-center gap-2 text-[15px] font-semibold text-[#C8D0E3] self-start" href={tour.externalUrl} target="_blank" rel="noopener">

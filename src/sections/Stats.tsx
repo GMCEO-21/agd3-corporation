@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { STATS } from '../data/stats';
+import { HEADLINE_AWARD } from '../data/awards';
+import { Medal } from '../components/icons';
+import { Link } from '../lib/router';
 
 // Years count up from 19 below (2014 starts at 1995); other numbers count from 0.
 const start = (v: number) => (v > 1000 ? v - 19 : 0);
@@ -40,6 +43,12 @@ export default function Stats() {
           </div>
         ))}
       </div>
+      <Link className="fade mt-4.5 mb-2.5 mx-auto flex justify-center items-center gap-2.5 flex-wrap text-center text-[14px] font-semibold text-[#4A5368] [animation-delay:1.4s]" to="/about#awards">
+        <Medal size={18} color="#C8A23A" />
+        <span>
+          Awarded <strong className="text-navy-2">{HEADLINE_AWARD}</strong> (Bukidnon) at the 2023 Golden Globe Annual Awards
+        </span>
+      </Link>
     </div>
   );
 }

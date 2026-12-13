@@ -1,11 +1,13 @@
-import { NAV, SITE } from '../data/site';
-
-const LINKS = [
-  ...NAV.map((n) => (n.id === 'about' ? { ...n, label: 'About us' } : n)),
-  { id: 'contact', label: 'Contact' },
-];
+import { HOME_LINK, NAV, SITE, contactHref } from '../data/site';
+import { Link, useRouter } from '../lib/router';
 
 export default function Footer() {
+  const { path } = useRouter();
+  const links = [
+    HOME_LINK,
+    ...NAV.map((n) => (n.to === '/about' ? { ...n, label: 'About us' } : n)),
+    { label: 'Contact', to: contactHref(path) },
+  ];
   return (
     <footer className="bg-navy text-[#C8D0E3]">
       <div className="max-w-[1240px] my-0 mx-auto pt-18 pb-8 px-6 flex flex-col gap-12">
@@ -22,10 +24,10 @@ export default function Footer() {
             <strong className="text-white text-[14px] tracking-[.08em] uppercase">
               Explore
             </strong>
-            {LINKS.map(({ id, label }) => (
-              <a key={id} className="fl" href={`#${id}`}>
+            {links.map(({ label, to }) => (
+              <Link key={to} className="fl" to={to}>
                 {label}
-              </a>
+              </Link>
             ))}
           </div>
           <div className="flex-[0_1_240px] flex flex-col gap-3 text-[15px] leading-[1.6]">
@@ -54,12 +56,6 @@ export default function Footer() {
             </a>
             <a className="fl" href={`mailto:${SITE.email}`}>
               {SITE.email}
-            </a>
-            <a className="cta self-start flex items-center gap-2 bg-gold text-navy py-3 px-5 rounded-full font-bold mt-1" href="#contact">
-              Send an inquiry
-              <svg className="ar" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A1433" strokeWidth="2.6">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
             </a>
           </div>
         </div>

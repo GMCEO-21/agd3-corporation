@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { NAV } from '../data/site';
 
 export interface ScrollNav {
   /** Header should be visible (scrolled up past the hero) */
@@ -20,7 +19,7 @@ const scrollY = () =>
  * events so iPad/iOS Safari (which fires few, large scroll events and
  * rubber-bands) still shows the bar on scroll up.
  */
-export function useScrollNav(menuOpen: boolean, closeMenu: () => void): ScrollNav {
+export function useScrollNav(menuOpen: boolean, closeMenu: () => void, path: string): ScrollNav {
   const [state, setState] = useState<ScrollNav>({ barShown: false, past: false, progress: 0, active: '' });
   const menuRef = useRef(menuOpen);
   menuRef.current = menuOpen;
@@ -53,8 +52,8 @@ export function useScrollNav(menuOpen: boolean, closeMenu: () => void): ScrollNa
       else if (acc > 8 && !menuRef.current && y < max - 2) shown = false;
 
       let active = '';
-      NAV.forEach(({ id }) => {
-        const el = document.getElementById(id);
+      document.querySelectorAll<HTMLElement>('main section[id]').forEach((el) => {
+        const id = el.id;
         if (el && el.getBoundingClientRect().top <= 140) active = id;
       });
 
@@ -79,7 +78,7 @@ export function useScrollNav(menuOpen: boolean, closeMenu: () => void): ScrollNa
       window.removeEventListener('resize', onScroll);
       window.removeEventListener('orientationchange', onScroll);
     };
-  }, []);
+  }, [path]);
 
   return state;
 }

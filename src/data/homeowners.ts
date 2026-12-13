@@ -3,12 +3,18 @@
 export interface HomeownerPhoto {
   src: string;
   alt: string;
-  kind: 'sold' | 'signing';
+  kind: 'sold' | 'signing' | 'turnover';
+  /** Label on the photo; defaults to San Antonio Homes / Contract signing */
+  caption?: string;
   wide?: boolean;
   position?: string;
 }
 
 export const HOMEOWNERS: HomeownerPhoto[] = [
+  { src: '/media/to-sold.jpg', alt: 'Family receiving a San Antonio Homes SOLD key in front of their new two-storey home', kind: 'sold', caption: 'San Antonio Homes, Cagayan de Oro' },
+  { src: '/media/to-office1.jpg', alt: 'Homeowner receiving an AGD3 house key at the office', kind: 'turnover', caption: 'Turnover day', position: 'center 30%' },
+  { src: '/media/to-office2.jpg', alt: 'Homeowner holding the AGD3 house key with staff', kind: 'turnover', caption: 'Turnover day', position: 'center 30%' },
+  { src: '/media/to-office3.jpg', alt: 'AGD3 team handing over a house key', kind: 'turnover', caption: 'Turnover day', position: 'center 30%' },
   { src: '/media/sold-family.jpg', alt: 'A family holding the San Antonio Homes SOLD key in their new living room', kind: 'sold' },
   { src: '/media/sign-1.jpg', alt: 'New homeowners with AGD3 staff after signing their contract', kind: 'signing', wide: true },
   { src: '/media/sold-fence.jpg', alt: 'New homeowners with the SOLD key in front of their two-storey San Antonio home', kind: 'sold' },

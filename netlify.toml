@@ -10,6 +10,13 @@
   status = 301
   force = true
 
+# Page addresses (/about, /news, /careers) are handled by the app: serve index.html for them.
+# Real files (photos, videos, sitemap.xml) are still served as normal.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
 # Photos and videos rarely change: let browsers cache them for a week
 [[headers]]
   for = "/media/*"

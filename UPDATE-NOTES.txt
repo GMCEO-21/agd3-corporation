@@ -1,0 +1,17 @@
+AGD3 website: seven-page update (Dec 2026)
+
+1. Copy everything in this zip over the repo (same folders). It does NOT include
+   src/styles/index.css or src/components/BackToTop.tsx, so your edits there stay.
+
+2. Delete these three files (no longer used):
+   src/sections/Contact.tsx
+   src/sections/Faqs.tsx
+   src/sections/CareersTeaser.tsx
+
+3. npm run build   (should finish with no errors)
+
+4. git add -A
+   git commit -m "Seven-page site: Communities, Services and Contact pages, page transition, accessibility fixes"
+   git push
+
+Netlify builds and deploys it automatically.

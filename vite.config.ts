@@ -7,6 +7,9 @@ import tailwindcss from '@tailwindcss/vite';
  *   VITE_SITE_URL  the site's public address, used for share previews, canonical URL and sitemap
  *   VITE_NOINDEX   "true" keeps Google from listing the site (preview); set "false" at go-live
  */
+// Pages listed in the sitemap (keep in sync with the routes in src/App.tsx)
+const PAGES = ['/', '/communities', '/services', '/about', '/news', '/careers', '/contact'];
+
 function seo(siteUrl: string, noindex: boolean): Plugin {
   const url = siteUrl.replace(/\/+$/, '');
   return {
@@ -16,6 +19,7 @@ function seo(siteUrl: string, noindex: boolean): Plugin {
       return html.replaceAll('%SITE_URL%', url).replace('<!--ROBOTS-->', robots);
     },
     generateBundle() {
+      const today = new Date().toISOString().slice(0, 10);
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
@@ -27,7 +31,7 @@ function seo(siteUrl: string, noindex: boolean): Plugin {
         source:
           '<?xml version="1.0" encoding="UTF-8"?>\n' +
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-          `  <url><loc>${url}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n` +
+          PAGES.map((p) => `  <url><loc>${url}${p}</loc><lastmod>${today}</lastmod></url>\n`).join('') +
           '</urlset>\n',
       });
     },

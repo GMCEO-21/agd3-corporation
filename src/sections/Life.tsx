@@ -1,7 +1,7 @@
 export default function Life() {
   return (
     <section className="relative bg-navy text-white overflow-hidden" id="life">
-      <div className="max-w-[1240px] my-0 mx-auto py-[clamp(80px,9vw,120px)] px-6 flex flex-col gap-12">
+      <div className="max-w-[1240px] my-0 mx-auto py-[clamp(56px,6vw,80px)] px-6 flex flex-col gap-12">
         <div className="rv flex flex-wrap justify-between items-end gap-6">
           <div className="flex flex-col gap-4">
             <p className="eb text-gold">
@@ -14,7 +14,7 @@ export default function Life() {
               More than building houses
             </h2>
           </div>
-          <p className="m-0 max-w-[440px] text-[17px] leading-[1.7] text-[#C8D0E3]">
+          <p className="m-0 max-w-[440px] text-[16px] leading-[1.7] text-[#C8D0E3]">
             On site, in the office and out in the community, this is the team behind every AGD3 home.
           </p>
         </div>

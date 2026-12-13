@@ -1,24 +1,13 @@
 import { JOBS } from '../data/careers';
 import { SITE } from '../data/site';
 
+/** Open positions (/careers). The page heading is in the PageHero above it. */
 export default function Careers() {
   return (
-    <section className="relative bg-navy text-white overflow-hidden" id="careers">
-      <div className="max-w-[1240px] my-0 mx-auto py-[clamp(80px,9vw,120px)] px-6">
+    <section className="relative bg-navy text-white overflow-hidden [border-top:1px_solid_rgba(255,255,255,.08)]" id="careers">
+      <div className="max-w-[1240px] my-0 mx-auto py-[clamp(56px,7vw,88px)] px-6">
         <div className="cgrid grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-14 items-start">
           <div className="rv flex flex-col gap-5">
-            <p className="eb text-gold">
-              <svg width="20" height="13" viewBox="0 0 22 14" aria-hidden="true">
-                <path d="M1 13 11 2l10 11" fill="none" stroke="#F4B63F" strokeWidth="2.6" />
-              </svg>
-              Careers
-            </p>
-            <h2 className="h2 text-white">
-              Build homes with us
-            </h2>
-            <p className="m-0 text-[18px] leading-[1.7] text-[#C8D0E3] max-w-[480px]">
-              We are actively looking for hardworking individuals to join our team.
-            </p>
             <div className="flex gap-3.5 items-start py-5 px-5.5 rounded-[18px] bg-gold text-navy max-w-[480px]">
               <svg className="flex-[0_0_auto]" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A1433" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M22 10 12 5 2 10l10 5 10-5z" />
@@ -46,7 +35,7 @@ export default function Careers() {
             </p>
           </div>
           <div className="rv flex flex-col gap-3">
-            <span className="text-[12px] font-extrabold tracking-[.14em] uppercase text-[#C8D0E3]">
+            <span className="text-[13px] font-extrabold text-[#C8D0E3]">
               Open positions · tap to see details
             </span>
             {JOBS.map((job) => (
