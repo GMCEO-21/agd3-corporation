@@ -1,5 +1,7 @@
 export interface Inquiry {
   name: string;
+  /** Field name "email": Netlify uses it as the Reply-To of the notification email */
+  email: string;
   mobile: string;
   interest: string;
   message: string;

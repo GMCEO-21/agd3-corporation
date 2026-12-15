@@ -25,6 +25,7 @@ export default function ContactFaqs() {
     try {
       await submitInquiry({
         name: get('name'),
+        email: get('email'),
         mobile: get('mobile'),
         interest: get('interest'),
         message: get('message'),
@@ -84,10 +85,15 @@ export default function ContactFaqs() {
                 Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" />
               </label>
             </p>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4">
+            <label className="fl2">
+              Full name
+              <input name="name" type="text" placeholder="Juan Dela Cruz" autoComplete="name" required />
+            </label>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+              {/* name="email" makes it the Reply-To on Netlify's notification email */}
               <label className="fl2">
-                Full name
-                <input name="name" type="text" placeholder="Juan Dela Cruz" autoComplete="name" required />
+                Email
+                <input name="email" type="email" placeholder="juan@email.com" autoComplete="email" required />
               </label>
               <label className="fl2">
                 Mobile number

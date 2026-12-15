@@ -1,17 +1,25 @@
-AGD3 website: seven-page update (Dec 2026)
+AGD3 website: Email field on the inquiry form (Dec 2026)
 
-1. Copy everything in this zip over the repo (same folders). It does NOT include
-   src/styles/index.css or src/components/BackToTop.tsx, so your edits there stay.
+Replying to a Netlify notification email now goes straight to the person who
+sent the inquiry: Netlify uses the form's "email" field as the Reply-To.
 
-2. Delete these three files (no longer used):
-   src/sections/Contact.tsx
-   src/sections/Faqs.tsx
-   src/sections/CareersTeaser.tsx
+1. Copy the two files in this zip over the repo:
+   src/sections/ContactFaqs.tsx   (new required Email field; Mobile stays required)
+   src/lib/inquiry.ts             (sends the email along)
 
-3. npm run build   (should finish with no errors)
+2. In index.html, in the hidden form near the bottom, add ONE line right after
+   the name field, so Netlify knows the form has an email field:
 
-4. git add -A
-   git commit -m "Seven-page site: Communities, Services and Contact pages, page transition, accessibility fixes"
+      <input type="text" name="name" />
+      <input type="email" name="email" />      <-- add this line
+      <input type="tel" name="mobile" />
+
+   Without this line Netlify ignores the email and Reply-To stays formresponses@netlify.com.
+
+3. npm run build, then commit and push:
+   git add -A
+   git commit -m "Inquiry form: add required Email field (Reply-To on notifications)"
    git push
 
-Netlify builds and deploys it automatically.
+4. After it's live: send a test inquiry with your own email, open the Netlify
+   notification and press Reply. The To field should show your email.
