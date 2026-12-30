@@ -1,10 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
+import { canonicalPagePath } from '../data/site';
 
 /**
  * Tiny client-side router for the seven pages (/, /communities, /services, /about, /news, /careers, /contact).
  * - <Link to="/about"> or <Link to="/contact#faqs"> navigates without reloading.
  * - A link with #section scrolls to that section after the page renders.
- * - Netlify serves index.html for every path (see netlify.toml), so /about etc. work on refresh.
+ * - Netlify serves built pages such as /about/ on direct visits and refreshes.
  */
 interface Location {
   path: string;
@@ -79,11 +80,13 @@ type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: s
 /** A normal <a href> (works with right-click / new tab) that navigates in-app on a plain click. */
 export function Link({ to, onClick, target, ...rest }: LinkProps) {
   const { navigate } = useRouter();
+  const path = to.split(/[?#]/, 1)[0];
+  const href = canonicalPagePath(path) + to.slice(path.length);
   const handle = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || target) return;
     e.preventDefault();
-    navigate(to);
+    navigate(href);
   };
-  return <a href={to} target={target} onClick={handle} {...rest} />;
+  return <a href={href} target={target} onClick={handle} {...rest} />;
 }

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { canonicalPagePath } from '../data/site';
 
 const SITE_URL = (import.meta.env.VITE_SITE_URL || '').replace(/\/+$/, '');
 
@@ -14,8 +15,9 @@ export function usePageMeta(title: string, description: string, path: string) {
     set('meta[property="og:title"]', 'content', title);
     set('meta[property="og:description"]', 'content', description);
     if (SITE_URL) {
-      set('link[rel="canonical"]', 'href', `${SITE_URL}${path === '/' ? '/' : path}`);
-      set('meta[property="og:url"]', 'content', `${SITE_URL}${path === '/' ? '/' : path}`);
+      const url = SITE_URL + canonicalPagePath(path);
+      set('link[rel="canonical"]', 'href', url);
+      set('meta[property="og:url"]', 'content', url);
     }
   }, [title, description, path]);
 }

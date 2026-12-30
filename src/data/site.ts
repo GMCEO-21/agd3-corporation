@@ -67,5 +67,10 @@ export const PAGES = {
 
 export type PagePath = keyof typeof PAGES;
 
+/** Netlify serves public pages from directory indexes with trailing slashes. */
+export function canonicalPagePath(path: string) {
+  return path !== '/' && Object.hasOwn(PAGES, path) ? `${path}/` : path;
+}
+
 /** The inquiry form lives on /contact. */
 export const contactHref = (path: string) => (path === '/contact' ? '#contact' : '/contact');
