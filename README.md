@@ -38,8 +38,8 @@ src/styles/index.css Tailwind setup, brand colors/fonts, animations
 | `/contact` | `src/pages/ContactPage.tsx` | Inquiry form (Netlify Forms) and FAQs side by side |
 
 Routing is a small built-in router (`src/lib/router.tsx`): use `<Link to="/about">` or `<Link to="/services#land">` for links between pages. Every menu item is its own page.
-To add a page: create it in `src/pages/`, add a `case` in `src/App.tsx`, its title and description in `PAGES` (`src/data/site.ts`), and its address in `PAGES` in `vite.config.ts` (sitemap).
-`netlify.toml` serves `index.html` for every page address, so refreshing `/about` works.
+To add a page: create it in `src/pages/`, add a `case` in `src/App.tsx`, and add its title and description to `PAGES` in `src/data/site.ts`. The build uses `PAGES` for the sitemap and the HTML metadata served on direct visits to each route.
+Netlify serves those built pages directly, so refreshing `/about` works.
 Styles added in the seven-page update (page transition, focus ring, phone menu, layout fixes) are in `src/styles/pages.css`, loaded after `index.css`.
 
 ## Updating content
@@ -68,7 +68,8 @@ Most changes only need a data file:
 
 ## Before going live
 
-- In Netlify **Environment variables**, set `VITE_SITE_URL=https://agd3corporation.com` and `VITE_NOINDEX=false`, then redeploy.
+- `netlify.toml` enables indexing for `https://agd3corporation.com` in production. Local builds, Deploy Previews, and branch deploys use `noindex`.
+- After the production deploy, submit `https://agd3corporation.com/sitemap.xml` in Google Search Console. Use URL Inspection to test the homepage and request indexing.
 - Contact form uses Netlify Forms (form name `inquiry`). Enable form detection and set up email notifications in Netlify → Forms.
 - The full tour videos (`public/media/tour.mp4`, `dum-tour.mp4`) are large; consider hosting them on a video/CDN service and updating `src/data/tours.ts`.
 
