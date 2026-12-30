@@ -31,7 +31,7 @@ export default function Hero() {
   };
 
   return (
-    <section ref={ref} onMouseMove={onMove} className="relative min-h-[780px] bg-navy text-white overflow-hidden flex flex-col" id="top">
+    <section ref={ref} onMouseMove={onMove} className="relative min-h-[780px] bg-navy text-white overflow-hidden flex flex-col">
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <img className="kb w-full h-full object-cover opacity-[.32]" src="/media/hero.jpg" alt="" />
       </div>
